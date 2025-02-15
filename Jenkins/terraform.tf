@@ -19,8 +19,8 @@ resource "aws_instance" "EC2_Instance" {
     }
 
     provisioner "file" {
-        source      = "apache.sh, zabiix.sh"
-        destination = "/tmp/apache.sh, /tmp/zabiix.sh"
+        source      = "nginx.sh, zabiix.sh"
+        destination = "/tmp/nginx.sh, /tmp/zabiix.sh"
 
         connection {
             type        = "ssh"
@@ -32,8 +32,8 @@ resource "aws_instance" "EC2_Instance" {
 
     provisioner "remote-exec" {
         inline = [
-            "chmod +x /tmp/apache.sh",
-            "sudo /tmp/apache.sh",
+            "chmod +x /tmp/nginx.sh",
+            "sudo /tmp/nginx.sh",
             "chmod +x /tmp/zabiix.sh",
             "sudo /tmp/zabiix.sh"
         ]
