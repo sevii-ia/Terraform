@@ -19,8 +19,8 @@ resource "aws_instance" "EC2_Instance" {
     }
 
     provisioner "file" {
-        source      = "apache.sh"
-        destination = "/tmp/apache.sh"
+        source      = "apache.sh, zabiix.sh"
+        destination = "/tmp/apache.sh, /tmp/zabiix.sh"
 
         connection {
             type        = "ssh"
@@ -33,7 +33,9 @@ resource "aws_instance" "EC2_Instance" {
     provisioner "remote-exec" {
         inline = [
             "chmod +x /tmp/apache.sh",
-            "sudo /tmp/apache.sh"
+            "sudo /tmp/apache.sh",
+            "chmod +x /tmp/zabiix.sh",
+            "sudo /tmp/zabiix.sh"
         ]
 
         connection {
@@ -43,12 +45,6 @@ resource "aws_instance" "EC2_Instance" {
             host        = self.public_ip
         }
     }
-}
-
-//create disk 
-resource "aws_ebs_volume" "EBS_Volume" {
-    availability_zone = "eu-north-1a"
-    size = 10
 }
 
 //security group

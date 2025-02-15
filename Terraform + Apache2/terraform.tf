@@ -45,12 +45,6 @@ resource "aws_instance" "EC2_Instance" {
     }
 }
 
-//create disk 
-resource "aws_ebs_volume" "EBS_Volume" {
-    availability_zone = "eu-north-1a"
-    size = 10
-}
-
 //security group
 resource "aws_security_group" "EC2_Security_Group" {
     name = "Terraform_Security_Group"
