@@ -1,8 +1,8 @@
 //configure the aws provider
 provider "aws" {
     region = "eu-north-1"
-    access_key = "YOUR_AWS_ACCESS_KEY_ID"
-    secret_key = "YOUR_AWS_SECRET_ACCESS_KEY"
+    access_key = var.access_key
+    secret_key = var.secret_key
 }
 
 //create ec2 instance
