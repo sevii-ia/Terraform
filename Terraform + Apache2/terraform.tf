@@ -12,6 +12,27 @@ resource "aws_instance" "EC2_Instance" {
     instance_type = "t3.micro"
     key_name = "Terraform"
     vpc_security_group_ids = [aws_security_group.EC2_Security_Group.id]
+
+    root_block_device {
+        volume_size = 10
+        volume_type = "gp3"
+    }
+
+    provisioner "remote-exec" {
+        inline = [
+            "sudo apt update",
+            "sudo apt install -y apache2",
+            "sudo systemctl start apache2",
+            "sudo systemctl enable apache2"
+        ]
+
+        connection {
+            type        = "ssh"
+            user        = "ubuntu"
+            private_key = file("Terraform.pem")
+            host        = self.public_ip
+        }
+    }
 }
 
 //create disk 
@@ -19,13 +40,6 @@ resource "aws_ebs_volume" "EBS_Volume" {
     availability_zone = "eu-north-1a"
     size = 10
 }
-
-//attach disk to ec2 instance
-/*resource "aws_volume_attachment" "EBS_Attachment" {
-    device_name = "/dev/sdh"
-    volume_id = aws_ebs_volume.EBS_Volume.id
-    instance_id = aws_instance.EC2_Instance.id
-}*/
 
 //security group
 resource "aws_security_group" "EC2_Security_Group" {
