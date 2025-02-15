@@ -1,13 +1,22 @@
 pipeline {
     agent any
     stages {
-        stage('Terraform') {
+        stage('Terraform Init') {
             steps {
-                script {
-                    sh 'sudo'
-                }
+                sh 'terraform init'
             }
         }
+        stage('Terraform Plan') {
+            steps {
+                sh 'terraform plan -out=tfplan'
+            }
+        }
+        stage('Terraform Apply') {
+            steps {
+                sh 'terraform apply -auto-approve tfplan'
+            }
+        }
+        
         stage('Install Zabbix Server dependencies') {
             steps {
                 script {
