@@ -19,8 +19,8 @@ resource "aws_instance" "EC2_Instance" {
     }
 
     provisioner "file" {
-        source      = "nginx.sh, zabiix.sh"
-        destination = "/tmp/nginx.sh, /tmp/zabiix.sh"
+        source      = "nginx.sh, , mysql.sh, zabbix.sh"
+        destination = "/tmp/nginx.sh, /tmp/mysql.sh, /tmp/zabiix.sh"
 
         connection {
             type        = "ssh"
@@ -34,7 +34,9 @@ resource "aws_instance" "EC2_Instance" {
         inline = [
             "chmod +x /tmp/nginx.sh",
             "sudo /tmp/nginx.sh",
-            "chmod +x /tmp/zabiix.sh",
+            "chmod +x /tmp/mysql.sh",
+            "sudo /tmp/mysql.sh",
+            "chmod +x /tmp/zabbix.sh",
             "sudo /tmp/zabiix.sh"
         ]
 
