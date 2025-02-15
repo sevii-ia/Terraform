@@ -18,12 +18,22 @@ resource "aws_instance" "EC2_Instance" {
         volume_type = "gp3"
     }
 
+    provisioner "file" {
+        source      = "apache.sh"
+        destination = "/tmp/apache.sh"
+
+        connection {
+            type        = "ssh"
+            user        = "ubuntu"
+            private_key = file("Terraform.pem")
+            host        = self.public_ip
+        }
+    }
+
     provisioner "remote-exec" {
         inline = [
-            "sudo apt update",
-            "sudo apt install -y apache2",
-            "sudo systemctl start apache2",
-            "sudo systemctl enable apache2"
+            "chmod +x /tmp/apache.sh",
+            "sudo /tmp/apache.sh"
         ]
 
         connection {
