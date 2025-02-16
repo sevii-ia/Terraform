@@ -3,17 +3,17 @@ pipeline {
     stages {
         stage('Terraform Init') {
             steps {
-                sh '.\terraform.exe init'
+                sh 'sudo terraform init'
             }
         }
         stage('Terraform Plan') {
             steps {
-                sh '.\terraform.exe plan -out=tfplan'
+                sh 'sudo terraform plan -out=tfplan'
             }
         }
         stage('Terraform Apply') {
             steps {
-                sh '.\terraform.exe apply -auto-approve tfplan'
+                sh 'sudo terraform apply -auto-approve tfplan'
             }
         }
     }
