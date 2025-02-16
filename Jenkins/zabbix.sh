@@ -20,7 +20,8 @@ MYSQL_SCRIPT
 
 sudo sed -i "s/^# DBPassword=.*/DBPassword=password/" /etc/zabbix/zabbix_server.conf
 
-sudo sed -i -e 's/^#\s*listen\s*8080;/listen 80;/' -e 's/^#\s*server_name\s*example.com;/server_name 192.168.1.170;/' /etc/zabbix/nginx.conf
+PUBLIC_IP=$(curl -s ifconfig.me)
+sudo sed -i -e 's/^#\s*listen\s*8080;/listen 80;/' -e "s/^#\s*server_name\s*example.com;/server_name $PUBLIC_IP;/" /etc/zabbix/nginx.conf
 
 sudo systemctl restart zabbix-server zabbix-agent nginx php8.3-fpm
 sudo systemctl enable zabbix-server zabbix-agent nginx php8.3-fpm
