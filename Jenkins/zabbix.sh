@@ -22,7 +22,6 @@ MYSQL_SCRIPT
 
 sudo sed -i "s/^# DBPassword=.*/DBPassword=password/" /etc/zabbix/zabbix_server.conf
 
-
 CONFIG_FILE="/etc/zabbix/nginx.conf"
 PUBLIC_IP=$(curl -s http://checkip.amazonaws.com)
 
