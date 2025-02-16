@@ -3,17 +3,17 @@ pipeline {
     stages {
         stage('Before you need to install terraform, Terraform Init') {
             steps {
-                sh 'sudo terraform init'
+                sh 'terraform -chdir=/var/lib/jenkins/workspace/Terraform/Jenkins init'
             }
         }
         stage('Terraform Plan') {
             steps {
-                sh 'sudo terraform plan -out=tfplan'
+                sh 'terraform -chdir=/var/lib/jenkins/workspace/Terraform/Jenkins plan -out=tfplan'
             }
         }
         stage('Terraform Apply') {
             steps {
-                sh 'sudo terraform apply -auto-approve tfplan'
+                sh 'terraform -chdir=/var/lib/jenkins/workspace/Terraform/Jenkins apply -auto-approve tfplan'
             }
         }
     }
