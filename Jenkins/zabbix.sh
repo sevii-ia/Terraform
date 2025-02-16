@@ -25,8 +25,8 @@ sudo sed -i "s/^# DBPassword=.*/DBPassword=password/" /etc/zabbix/zabbix_server.
 CONFIG_FILE="/etc/zabbix/nginx.conf"
 PUBLIC_IP=$(curl -s http://checkip.amazonaws.com)
 
-sed -i 's/#        listen          8080;/        listen 80;/' "$CONFIG_FILE"
-sed -i "s/#        server_name     example.com;/        server_name $PUBLIC_IP;/" "$CONFIG_FILE"
+sed -i 's/#        listen          .*/        listen 80;/' "$CONFIG_FILE"
+sed -i "s/#        server_name     .*/        server_name $PUBLIC_IP;/" "$CONFIG_FILE"
 
 sudo systemctl restart zabbix-server zabbix-agent nginx php8.3-fpm
 sudo systemctl enable zabbix-server zabbix-agent nginx php8.3-fpm
