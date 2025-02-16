@@ -44,7 +44,7 @@ resource "aws_instance" "EC2_Instance" {
 
     provisioner "file" {
         source      = "zabbix.sh"
-        destination = "/tmp/zabiix.sh"
+        destination = "/tmp/zabbix.sh"
 
         connection {
             type        = "ssh"
