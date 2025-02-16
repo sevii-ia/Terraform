@@ -1,7 +1,7 @@
 pipeline {
     agent any
     stages {
-        stage('Terraform Init') {
+        stage('Before you need to install terraform, Terraform Init') {
             steps {
                 sh 'sudo terraform init'
             }
