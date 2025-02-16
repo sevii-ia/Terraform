@@ -61,7 +61,7 @@ resource "aws_instance" "EC2_Instance" {
             "chmod +x /tmp/nginx.sh",
             "sudo /tmp/nginx.sh",
             "chmod +x /tmp/zabbix.sh",
-            "sudo /tmp/zabiix.sh"
+            "sudo /tmp/zabbix.sh"
         ]
 
         connection {
@@ -101,7 +101,7 @@ resource "aws_security_group" "EC2_Security_Group" {
 
 //create s3 bucket
 resource "aws_s3_bucket" "my_bucket" {
-  bucket = "my_bucket_vsevolod0823"
+  bucket = "my-bucket-vsevolod0823"
   tags = {
     Name = "My Terraform Bucket"
   }
