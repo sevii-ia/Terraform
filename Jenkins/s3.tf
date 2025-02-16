@@ -11,7 +11,7 @@ resource "aws_s3_bucket" "my_bucket" {
   }
 }
  
-resource "aws_s3_bucket_object" "example_object_folder" {
+resource "aws_s3_object" "example_object_folder" {
   bucket = aws_s3_bucket.my_bucket.id
   key = "myfolder-test/"
   content = ""
@@ -20,7 +20,7 @@ resource "aws_s3_bucket_object" "example_object_folder" {
   }
 }
  
-resource "aws_s3_bucket_object" "example_object_image" {
+resource "aws_s3_object" "example_object_image" {
   bucket = aws_s3_bucket.my_bucket.id
   key    = "myfolder-test/devops.jpg"
   source = "devops.jpg"

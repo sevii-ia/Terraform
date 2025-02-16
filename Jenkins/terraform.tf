@@ -14,7 +14,7 @@ resource "aws_instance" "EC2_Instance" {
     vpc_security_group_ids = [aws_security_group.EC2_Security_Group.id]
 
     root_block_device {
-        volume_size = 10
+        volume_size = 15
         volume_type = "gp3"
     }
 
