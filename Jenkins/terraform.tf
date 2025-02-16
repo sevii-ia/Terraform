@@ -19,8 +19,32 @@ resource "aws_instance" "EC2_Instance" {
     }
 
     provisioner "file" {
-        source      = "mysql.sh, nginx.sh, zabbix.sh"
-        destination = "/tmp/mysql.sh, /tmp/nginx.sh, /tmp/zabiix.sh"
+        source      = "mysql.sh"
+        destination = "/tmp/mysql.sh"
+
+        connection {
+            type        = "ssh"
+            user        = "ubuntu"
+            private_key = file("Terraform.pem")
+            host        = self.public_ip
+        }
+    }
+
+    provisioner "file" {
+        source      = "nginx.sh"
+        destination = "/tmp/nginx.sh"
+
+        connection {
+            type        = "ssh"
+            user        = "ubuntu"
+            private_key = file("Terraform.pem")
+            host        = self.public_ip
+        }
+    }
+
+    provisioner "file" {
+        source      = "zabbix.sh"
+        destination = "/tmp/zabiix.sh"
 
         connection {
             type        = "ssh"
@@ -77,22 +101,22 @@ resource "aws_security_group" "EC2_Security_Group" {
 
 //create s3 bucket
 resource "aws_s3_bucket" "my_bucket" {
-  bucket = "my-bucket"
+  bucket = "my_bucket_vsevolod0823"
   tags = {
     Name = "My Terraform Bucket"
   }
 }
- 
-resource "aws_s3_object" "example_object_folder" {
+
+resource "aws_s3_object" "object_folder" {
   bucket = aws_s3_bucket.my_bucket.id
-  key = "myfolder-test/"
+  key    = "myfolder-test/"
   content = ""
   tags = {
     Name = "My Folder"
   }
 }
- 
-resource "aws_s3_object" "example_object_image" {
+
+resource "aws_s3_object" "object_image" {
   bucket = aws_s3_bucket.my_bucket.id
   key    = "myfolder-test/devops.jpg"
   source = "devops.jpg"
