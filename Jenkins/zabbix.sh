@@ -1,3 +1,5 @@
+#!/bin/bash
+
 echo "Zabbix installation script"
 sudo wget https://repo.zabbix.com/zabbix/7.0/ubuntu/pool/main/z/zabbix-release/zabbix-release_7.0-2+ubuntu24.04_all.deb
 sudo dpkg -i zabbix-release_7.0-2+ubuntu24.04_all.deb
@@ -20,8 +22,12 @@ MYSQL_SCRIPT
 
 sudo sed -i "s/^# DBPassword=.*/DBPassword=password/" /etc/zabbix/zabbix_server.conf
 
-PUBLIC_IP=$(curl -s ifconfig.me)
-sudo sed -i -e 's/^#\s*listen\s*8080;/listen 80;/' -e "s/^#\s*server_name\s*example.com;/server_name $PUBLIC_IP;/" /etc/zabbix/nginx.conf
+
+CONFIG_FILE="/etc/zabbix/nginx.conf"
+PUBLIC_IP=$(curl -s http://checkip.amazonaws.com)
+
+sed -i 's/#        listen          8080;/        listen 80;/' "$CONFIG_FILE"
+sed -i "s/#        server_name     example.com;/        server_name $PUBLIC_IP;/" "$CONFIG_FILE"
 
 sudo systemctl restart zabbix-server zabbix-agent nginx php8.3-fpm
 sudo systemctl enable zabbix-server zabbix-agent nginx php8.3-fpm
