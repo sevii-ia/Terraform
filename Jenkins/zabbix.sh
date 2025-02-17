@@ -9,8 +9,8 @@ sudo apt install -y zabbix-server-mysql zabbix-frontend-php zabbix-nginx-conf za
 
 sudo mysql -u root <<MYSQL_SCRIPT
 create database zabbix character set utf8mb4 collate utf8mb4_bin;
-create user zabbix@localhost identified by 'password';
-grant all privileges on zabbix.* to zabbix@localhost;
+create user zabbix@'%' identified by 'password';
+grant all privileges on zabbix.* to zabbix@'%';
 set global log_bin_trust_function_creators = 1;
 MYSQL_SCRIPT
 
