@@ -92,9 +92,9 @@ resource "aws_security_group" "EC2_Security_Group" {
         cidr_blocks = ["0.0.0.0/0"]
     }
     ingress {
-        description = "Allow SQL traffic"
-        from_port = 1433
-        to_port = 1433
+        description = "Allow zabbix-agent traffic"
+        from_port = 10051
+        to_port = 10051
         protocol = "tcp"
         cidr_blocks = ["0.0.0.0/0"]
     }

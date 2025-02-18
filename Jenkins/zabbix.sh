@@ -7,18 +7,15 @@ sudo apt update
 
 sudo apt install -y zabbix-server-mysql zabbix-frontend-php zabbix-nginx-conf zabbix-sql-scripts zabbix-agent
 
-sudo mysql -u root <<MYSQL_SCRIPT
-create database zabbix character set utf8mb4 collate utf8mb4_bin;
-create user zabbix@'%' identified by 'password';
-grant all privileges on zabbix.* to zabbix@'%';
-set global log_bin_trust_function_creators = 1;
-MYSQL_SCRIPT
+sudo mysql -e "CREATE DATABASE zabbix CHARACTER SET utf8mb4 COLLATE utf8mb4_bin;"
+sudo mysql -e "CREATE USER 'zabbix'@'localhost' IDENTIFIED BY 'your_password';"
+sudo mysql -e "GRANT ALL PRIVILEGES ON zabbix.* TO 'zabbix'@'localhost';"
+sudo mysql -e "SET GLOBAL log_bin_trust_function_creators = 1;"
+sudo mysql -e "FLUSH PRIVILEGES;"
 
 sudo zcat /usr/share/zabbix-sql-scripts/mysql/server.sql.gz | mysql --default-character-set=utf8mb4 -uzabbix -p'password' zabbix
 
-sudo mysql -u root <<MYSQL_SCRIPT
-set global log_bin_trust_function_creators = 0;
-MYSQL_SCRIPT
+sudo mysql -e "SET GLOBAL log_bin_trust_function_creators = 0;"
 
 sudo sed -i "s/^# DBPassword=.*/DBPassword=password/" /etc/zabbix/zabbix_server.conf
 
